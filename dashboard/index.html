@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Launch Radar — pre-token protocols ranked by implied value</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="mark" aria-hidden="true"></div>
+    <div>
+      <h1>Token Launch Radar</h1>
+      <p class="tagline">Pre-token protocols ranked by the value their own figures imply — and how to farm each one.</p>
+    </div>
+  </div>
+  <div class="stats" id="stats"></div>
+</header>
+
+<nav class="tabs" aria-label="Views">
+  <button type="button" class="tab active" data-tab="board">Board</button>
+  <button type="button" class="tab" data-tab="live">Already tokened</button>
+  <button type="button" class="tab" data-tab="about">The model</button>
+</nav>
+
+<section id="view-board">
+  <div class="controls">
+    <label class="ctl grow">Search
+      <input id="q" type="search" placeholder="Protocol name or slug" autocomplete="off">
+    </label>
+    <label class="ctl">Category
+      <select id="cat"></select>
+    </label>
+    <label class="ctl">Chain
+      <select id="chain"></select>
+    </label>
+    <label class="ctl">Sort by
+      <select id="sort">
+        <option value="rank">Rank</option>
+        <option value="implied">Implied value</option>
+        <option value="tvl">TVL</option>
+        <option value="change">7d change</option>
+        <option value="multiple">Fitted multiple</option>
+      </select>
+    </label>
+    <label class="check"><input id="wl" type="checkbox"> Watchlist only</label>
+    <span class="count" id="count"></span>
+  </div>
+
+  <div id="detail" class="detail" hidden></div>
+
+  <div class="tablewrap">
+    <table id="board">
+      <thead>
+        <tr>
+          <th data-k="rank" class="num">#</th>
+          <th data-k="name">Protocol</th>
+          <th data-k="category">Category</th>
+          <th data-k="tvl" class="num">TVL</th>
+          <th data-k="change" class="num">7d</th>
+          <th data-k="multiple" class="num">Multiple</th>
+          <th data-k="implied" class="num">Implied value</th>
+        </tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+  <p class="foot" id="boardfoot"></p>
+</section>
+
+<section id="view-live" hidden>
+  <p class="lede">These protocols already have a token that trades, so the radar never ranks them: they are the
+  peer set the model learns prices from. Shown at the market's own values, largest first.</p>
+  <div class="tablewrap">
+    <table id="livetable">
+      <thead><tr><th>Protocol</th><th>Symbol</th><th>Category</th><th class="num">TVL</th><th class="num">7d</th><th class="num">Market cap</th></tr></thead>
+      <tbody id="liverows"></tbody>
+    </table>
+  </div>
+</section>
+
+<section id="view-about" hidden>
+  <div class="about" id="about"></div>
+</section>
+
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
